@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Class Project{% endblock %}
+{% block content %}
+<section class="wrap">
+  <p class="eyebrow">CLASS PROJECT BENCH</p>
+  <h1>{{ project.title }}</h1>
+  <p class="lead">{{ project.team }}</p>
+  <div class="panel"><h2>Aim</h2><p>{{ project.aim }}</p></div>
+  <div class="panel">
+    <h2>Materials</h2>
+    <ul>{% for item in project.materials %}<li>{{ item }}</li>{% endfor %}</ul>
+  </div>
+  <div class="panel">
+    <h2>Procedure</h2>
+    <ol class="steps">{% for step in project.procedure %}<li>{{ step }}</li>{% endfor %}</ol>
+  </div>
+  <div class="panel">
+    <h2>Observations and graph</h2>
+    <p>Type your own readings below. The graph and resistance are calculated from what you enter.</p>
+    <div class="table-wrap">
+      <table id="obs-table">
+        <thead><tr><th>#</th><th>Voltage V (volts)</th><th>Current I (amps)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="row">
+      <button class="btn small" id="obs-add">Add row</button>
+      <button class="btn small ghost" id="obs-clear">Clear all</button>
+    </div>
+    <canvas id="obs-canvas" width="640" height="320" aria-label="V against I graph"></canvas>
+    <p class="result" id="obs-out">Enter at least two readings to see the graph.</p>
+    <p class="note">Resistance is the slope of the best-fit line through the origin, R = Σ(V × I) / Σ(I × I). Your readings stay in this browser.</p>
+  </div>
+  <div class="panel"><h2>Precautions</h2><ul>{% for item in project.precautions %}<li>{{ item }}</li>{% endfor %}</ul></div>
+  <div class="panel"><h2>Conclusion</h2><p>{{ project.conclusion }}</p></div>
+  <a class="btn ghost" href="{% url 'project' %}">← Browse project library</a>
+</section>
+{% endblock %}

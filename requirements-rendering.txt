@@ -1,0 +1,7 @@
+# Optional runtime for narrated MP4 lesson export.
+# Install this into a Python environment supported by current Manim Community Edition.
+# Manim 0.19+ uses PyAV for video writing. Pin the pre-PyAV release so this
+# renderer works on Windows systems where application control blocks bundled
+# PyAV DLLs; final MP4 assembly still uses FFmpeg.
+manim==0.18.1
+imageio-ffmpeg>=0.5.1

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Quiz{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/quiz_generation.css' %}">{% endblock %}
+{% block content %}
+<section class="wrap">
+  <h1>Quiz</h1>
+  <p class="lead">Choose a random quiz from our question collection or build one around a topic you choose.</p>
+
+  <section class="panel quiz-generator" aria-labelledby="quiz-generator-title">
+    <h2 id="quiz-generator-title">Create Your Own Quiz</h2>
+    <form id="quiz-generator-form">
+      {% csrf_token %}
+      <label for="quiz-topic-search">Physics topic</label>
+      <input id="quiz-topic-search" name="topic" type="search" maxlength="160" placeholder="Search any physics topic..." required>
+      <div class="quiz-generator-settings">
+        <label for="quiz-difficulty">Difficulty
+          <select id="quiz-difficulty" name="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
+        </label>
+        <label for="quiz-count">Number of questions
+          <select id="quiz-count" name="count"><option>5</option><option>10</option><option>15</option><option>20</option></select>
+        </label>
+      </div>
+      <button class="btn small" id="generate-quiz-button" type="submit">Generate Quiz</button>
+      <p class="quiz-generator-status" id="quiz-generator-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <section id="generated-quiz" class="panel generated-quiz" aria-live="polite" hidden></section>
+
+  <section class="panel random-quiz-panel" aria-labelledby="random-quiz-title">
+    <h2 id="random-quiz-title">Random Physics Quiz</h2>
+    <p>Answer 10 randomly selected physics questions in one quiz.</p>
+    <button type="button" class="btn random-quiz-button" id="random-quiz-button">Random Physics Quiz</button>
+    <div class="panel" id="quiz-box" aria-live="polite"></div>
+  </section>
+
+</section>
+
+{{ questions|json_script:"quiz-data" }}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/quiz_generation.js' %}" defer></script>{% endblock %}

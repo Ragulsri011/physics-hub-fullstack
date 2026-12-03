@@ -1,0 +1,40 @@
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path("", views.home, name="home"),
+    path("space/", views.space, name="space"),
+    path("class-physics/", views.class_physics, name="class_physics"),
+    path("electronics/", views.electronics, name="electronics"),
+    path("project/", views.project, name="project"),
+    path("project/class-project/", views.class_project, name="class_project"),
+    path("project/bench-twin/", views.benchtwin, name="benchtwin"),
+    path("project/physics-engineering-lab/", views.physics_engineering_lab, name="physics_engineering_lab"),
+    path("project/<slug:slug>/", views.project_detail, name="project_detail"),
+    path("api/projects/", views.project_search, name="project_search"),
+    path("api/projects/<slug:slug>/favorite/", views.project_favorite, name="project_favorite"),
+    path("api/projects/<slug:slug>/progress/", views.project_update_progress, name="project_update_progress"),
+    path("api/projects/<slug:slug>/results/", views.project_results, name="project_results"),
+    path("api/projects/<slug:slug>/assistant/", views.project_assistant, name="project_assistant"),
+    path("api/health", views.api_health, name="api_health"),
+    path("quiz/", views.quiz, name="quiz"),
+    path("api/quiz/generate/", views.generate_quiz, name="generate_quiz"),
+    path("physics-calculator/", views.physics_calculator, name="physics_calculator"),
+    path("case-study/", views.case_study, name="case_study"),
+    path("api/case-study/progress/", views.case_study_progress, name="case_study_progress"),
+    path("api/case-study/activity/", views.case_study_activity, name="case_study_activity"),
+    path("ai-tutor/", views.ai_tutor, name="ai_tutor"),
+    path("api/ai-tutor/ask/", views.ai_tutor_ask, name="ai_tutor_ask"),
+    path("api/ai-tutor/video/", views.ai_tutor_video, name="ai_tutor_video"),
+    path("api/ai-tutor/jobs/<uuid:job_id>/", views.ai_tutor_job_status, name="ai_tutor_job_status"),
+    path("api/ai-tutor/jobs/<uuid:job_id>/cancel/", views.ai_tutor_job_cancel, name="ai_tutor_job_cancel"),
+    path("api/ai-tutor/lessons/<uuid:lesson_id>/ask/", views.ai_tutor_lesson_ask, name="ai_tutor_lesson_ask"),
+    path("api/ai-tutor/lessons/<uuid:lesson_id>/download/", views.ai_tutor_lesson_download, name="ai_tutor_lesson_download"),
+    path("api/ai-tutor/lessons/<uuid:lesson_id>/captions/", views.ai_tutor_lesson_captions, name="ai_tutor_lesson_captions"),
+    path("api/space/apod/", views.nasa_apod, name="nasa_apod"),
+    path("api/space/asteroids/", views.nasa_asteroids, name="nasa_asteroids"),
+    path("api/space/epic/", views.nasa_epic, name="nasa_epic"),
+    path("api/space/ask/", views.nasa_space_question, name="nasa_space_question"),
+]
+

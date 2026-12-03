@@ -1,0 +1,24 @@
+<article class="project-card">
+  <div class="project-art art-{{ project_item.category.slug }}">
+    <span aria-hidden="true">{{ project_item.category.icon }}</span>
+    <small>{{ project_item.project_id }}</small>
+  </div>
+  <div class="project-card-content">
+    <div class="project-card-top">
+      <span class="project-category">{{ project_item.category.name }}</span>
+      <button class="favorite-button" type="button" data-favorite-button data-slug="{{ project_item.slug }}"
+        aria-pressed="{% if project_item.slug in favorite_slugs %}true{% else %}false{% endif %}"
+        aria-label="{% if project_item.slug in favorite_slugs %}Remove {{ project_item.title }} from saved projects{% else %}Save {{ project_item.title }}{% endif %}">
+        {% if project_item.slug in favorite_slugs %}♥{% else %}♡{% endif %}
+      </button>
+    </div>
+    <h3>{{ project_item.title }}</h3>
+    <p>{{ project_item.short_description }}</p>
+    <div class="project-card-meta">
+      <span>{{ project_item.difficulty }}</span>
+      <span>₹{{ project_item.estimated_budget_inr }}</span>
+      <span>{{ project_item.estimated_hours }} h</span>
+    </div>
+    <a class="btn small project-card-link" href="{% url 'project_detail' project_item.slug %}">View project <span aria-hidden="true">↗</span></a>
+  </div>
+</article>

@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.venv/
+.venv-renderer/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+*.sqlite3
+media/
+staticfiles/
+brag-output/
+
+# BenchTwin frontend dependencies
+benchtwin/node_modules/

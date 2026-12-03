@@ -1,0 +1,106 @@
+QUESTIONS = [
+    # Space
+    {
+        "topic": "space",
+        "q": "Which force keeps the planets in orbit around the Sun?",
+        "options": ["Magnetic force", "Gravity", "Friction", "Nuclear force"],
+        "answer": 1,
+        "explain": "The Sun's gravity pulls on each planet and bends its path into an orbit.",
+    },
+    {
+        "topic": "space",
+        "q": "A light-year is a unit of:",
+        "options": ["Time", "Speed", "Distance", "Brightness"],
+        "answer": 2,
+        "explain": "It is the distance light travels in one year, about 9.46 trillion km.",
+    },
+    {
+        "topic": "space",
+        "q": "Roughly what speed must a rocket reach to escape Earth's gravity?",
+        "options": ["1.1 km/s", "11.2 km/s", "112 km/s", "300,000 km/s"],
+        "answer": 1,
+        "explain": "Escape velocity is v = sqrt(2GM/r), which gives about 11.2 km/s for Earth.",
+    },
+    {
+        "topic": "space",
+        "q": "According to Kepler's third law, a planet farther from the Sun has:",
+        "options": [
+            "A shorter orbital period",
+            "The same orbital period",
+            "A longer orbital period",
+            "No orbit",
+        ],
+        "answer": 2,
+        "explain": "The period squared is proportional to the average distance cubed, so far planets take longer.",
+    },
+    # Class physics
+    {
+        "topic": "class",
+        "q": "What is the SI unit of force?",
+        "options": ["Joule", "Watt", "Pascal", "Newton"],
+        "answer": 3,
+        "explain": "One newton is the force that gives a 1 kg mass an acceleration of 1 m/s^2.",
+    },
+    {
+        "topic": "class",
+        "q": "A 2 kg object accelerates at 3 m/s^2. What is the net force on it?",
+        "options": ["1.5 N", "5 N", "6 N", "9 N"],
+        "answer": 2,
+        "explain": "F = m x a = 2 x 3 = 6 N.",
+    },
+    {
+        "topic": "class",
+        "q": "Ohm's law states that:",
+        "options": ["V = I / R", "V = I x R", "V = I + R", "V = R / I"],
+        "answer": 1,
+        "explain": "Voltage equals current times resistance, for a conductor at constant temperature.",
+    },
+    {
+        "topic": "class",
+        "q": "Ignoring air resistance, which launch angle gives the longest range on level ground?",
+        "options": ["30 degrees", "45 degrees", "60 degrees", "90 degrees"],
+        "answer": 1,
+        "explain": "Range is proportional to sin(2 x angle), which is largest at 45 degrees.",
+    },
+    # Electronics
+    {
+        "topic": "electronics",
+        "q": "Which component lets current flow mainly in one direction?",
+        "options": ["Resistor", "Capacitor", "Diode", "Inductor"],
+        "answer": 2,
+        "explain": "A diode conducts when forward biased and blocks current in reverse.",
+    },
+    {
+        "topic": "electronics",
+        "q": "A resistor has bands red, red, brown, gold. What is its value?",
+        "options": ["22 ohm +/-5%", "220 ohm +/-5%", "2.2 k ohm +/-5%", "221 ohm +/-10%"],
+        "answer": 1,
+        "explain": "Red = 2, red = 2, brown = x10, so 220 ohm. Gold means 5% tolerance.",
+    },
+    {
+        "topic": "electronics",
+        "q": "A capacitor stores energy in:",
+        "options": ["A magnetic field", "An electric field", "Heat", "Chemical bonds"],
+        "answer": 1,
+        "explain": "Charge builds up on two plates and the energy is held in the electric field between them.",
+    },
+    {
+        "topic": "electronics",
+        "q": "Why does an LED need a series resistor?",
+        "options": [
+            "To make it brighter without limit",
+            "To change its colour",
+            "To limit the current so it does not burn out",
+            "To make it work with AC only",
+        ],
+        "answer": 2,
+        "explain": "An LED has very low resistance once it turns on, so the resistor sets a safe current.",
+    },
+    {
+        "topic": "electronics",
+        "q": "Two 100 ohm resistors are connected in parallel. The total resistance is:",
+        "options": ["200 ohm", "100 ohm", "50 ohm", "25 ohm"],
+        "answer": 2,
+        "explain": "For equal resistors in parallel, divide by the number of resistors: 100 / 2 = 50 ohm.",
+    },
+]

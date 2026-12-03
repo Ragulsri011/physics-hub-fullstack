@@ -1,0 +1,51 @@
+{
+  "_drei-vendor.js": {
+    "file": "drei-vendor.js",
+    "name": "drei-vendor",
+    "imports": [
+      "_react-vendor.js",
+      "_three-vendor.js",
+      "_fiber-vendor.js"
+    ]
+  },
+  "_fiber-vendor.js": {
+    "file": "fiber-vendor.js",
+    "name": "fiber-vendor",
+    "imports": [
+      "_react-vendor.js",
+      "_three-vendor.js",
+      "_state-vendor.js"
+    ]
+  },
+  "_react-vendor.js": {
+    "file": "react-vendor.js",
+    "name": "react-vendor"
+  },
+  "_state-vendor.js": {
+    "file": "state-vendor.js",
+    "name": "state-vendor",
+    "imports": [
+      "_react-vendor.js"
+    ]
+  },
+  "_three-vendor.js": {
+    "file": "three-vendor.js",
+    "name": "three-vendor"
+  },
+  "index.html": {
+    "file": "benchtwin.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "imports": [
+      "_react-vendor.js",
+      "_state-vendor.js",
+      "_fiber-vendor.js",
+      "_drei-vendor.js",
+      "_three-vendor.js"
+    ],
+    "css": [
+      "index.css"
+    ]
+  }
+}

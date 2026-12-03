@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'benchtwin/index.css' %}">{% endblock %}
+{% block content %}<div id="benchtwin-root" data-project-title="{{ project.title }}" data-project-slug="{{ project.slug }}" aria-label="{{ project.title }} workspace"></div>{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'benchtwin/benchtwin.js' %}"></script>{% endblock %}

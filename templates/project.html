@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Physics Project Library{% endblock %}
+{% block content %}
+<section class="wrap project-library" id="project-library" data-search-url="{% url 'project_search' %}">
+  <form hidden id="project-csrf">{% csrf_token %}</form>
+  <header class="project-library-hero">
+    <div>
+      <p class="eyebrow">THE PROJECT LAB · {{ category_count }} DISCOVERY ZONES</p>
+      <h1>Turn a physics question into <span>something you can test.</span></h1>
+      <p class="lead">Find an idea, build a safe setup, collect evidence, and make your next version better.</p>
+      <div class="project-hero-actions">
+        <a class="btn" href="#project-discovery">Explore {{ project_count }} projects <span aria-hidden="true">↓</span></a>
+        <a class="btn ghost" href="{% url 'class_project' %}">Open my Ohm's law project</a>
+      </div>
+    </div>
+    <div class="project-hero-orbit" aria-hidden="true"><span>Φ</span><i></i><b></b><em></em></div>
+  </header>
+
+  <div class="project-library-stats" aria-label="Project library statistics">
+    <div><strong>{{ project_count }}</strong><span>original guides</span></div>
+    <div><strong>{{ category_count }}</strong><span>physics domains</span></div>
+    <div><strong>₹0–₹{{ max_budget }}</strong><span>estimated project costs</span></div>
+    <div><strong>∞</strong><span>ways to improve</span></div>
+  </div>
+
+  {% if engineering_lab_project %}
+  <section class="engineering-lab-shelf" aria-labelledby="engineering-lab-title">
+    <div class="section-heading"><div><p class="eyebrow">ADVANCED PROJECTS</p><h2 id="engineering-lab-title">Engineering design studio</h2></div><span>Build · measure · simulate</span></div>
+    {% include "_engineering_lab_card.html" %}
+  </section>
+  {% endif %}
+
+  {% if featured_projects %}
+  <section class="project-shelf">
+    <div class="section-heading">
+      <div><p class="eyebrow">START HERE</p><h2>Featured investigations</h2></div>
+      <a href="#project-discovery">Browse the full library <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="project-card-grid project-card-grid-featured">
+      {% for project_item in featured_projects %}{% include "_project_card.html" %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="project-discovery" id="project-discovery">
+    <div class="section-heading">
+      <div><p class="eyebrow">FIND YOUR NEXT BUILD</p><h2>Project discovery</h2></div>
+      <span class="project-result-count" id="project-result-count" aria-live="polite">{{ project_count }} projects</span>
+    </div>
+    <form class="project-filters" id="project-filter-form">
+      <label class="project-search-field"><span>Search the library</span>
+        <input id="project-search" name="q" type="search" placeholder="Try “pendulum”, “solar”, or “sound”" autocomplete="off">
+      </label>
+      <label><span>Physics domain</span>
+        <select id="project-category" name="category">
+          <option value="">All domains</option>
+          {% for category in categories %}<option value="{{ category.slug }}">{{ category.name }} · {{ category.project_count }}</option>{% endfor %}
+        </select>
+      </label>
+      <label><span>Difficulty</span>
+        <select id="project-difficulty" name="difficulty"><option value="">Any level</option>
+          {% for value, label in difficulty_choices %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+        </select>
+      </label>
+      <label><span>Student level</span>
+        <select id="project-level" name="level"><option value="">All grades</option>
+          {% for level in levels %}<option value="{{ level }}">{{ level }}</option>{% endfor %}
+        </select>
+      </label>
+      <label><span>Budget up to</span>
+        <select id="project-budget" name="budget">
+          <option value="">Any budget</option><option value="200">₹200</option><option value="500">₹500</option>
+          <option value="800">₹800</option><option value="1200">₹1,200</option>
+        </select>
+      </label>
+      <label><span>Sort by</span>
+        <select id="project-sort" name="sort">
+          <option value="recommended">Recommended</option><option value="popular">Popular</option>
+          <option value="newest">Recently added</option><option value="budget">Lowest budget</option><option value="title">Title A–Z</option>
+        </select>
+      </label>
+      <button class="btn small ghost project-favorite-filter" id="favorites-only" type="button" aria-pressed="false">♡ Saved projects</button>
+      <button class="btn small ghost" id="project-filter-reset" type="reset">Reset</button>
+    </form>
+    <div class="project-card-grid" id="project-results">
+      {% for project_item in initial_projects %}{% include "_project_card.html" %}{% empty %}
+      <div class="project-empty"><span aria-hidden="true">✦</span><h3>Project guides are ready to import</h3><p>Run the project-library import command to load the starter catalog.</p></div>
+      {% endfor %}
+    </div>
+    <nav class="project-pagination" id="project-pagination" aria-label="Project result pages" hidden>
+      <button class="btn small ghost" id="project-page-previous" type="button">← Previous</button>
+      <span id="project-page-label">Page 1</span>
+      <button class="btn small ghost" id="project-page-next" type="button">Next →</button>
+    </nav>
+  </section>
+
+  <div class="project-shelf-grid">
+    <section class="project-shelf">
+      <div class="section-heading"><div><p class="eyebrow">JUST ADDED</p><h2>Recently added</h2></div></div>
+      <div class="project-mini-list">
+        {% for project_item in recent_projects %}
+          <a href="{% url 'project_detail' project_item.slug %}"><span>{{ project_item.category.icon }}</span><div><strong>{{ project_item.title }}</strong><small>{{ project_item.category.name }} · {{ project_item.difficulty }}</small></div><b>↗</b></a>
+        {% endfor %}
+      </div>
+    </section>
+    <section class="project-shelf">
+      <div class="section-heading"><div><p class="eyebrow">STUDENT FAVOURITES</p><h2>Popular picks</h2></div></div>
+      <div class="project-mini-list">
+        {% for project_item in popular_projects %}
+          <a href="{% url 'project_detail' project_item.slug %}"><span>{{ project_item.category.icon }}</span><div><strong>{{ project_item.title }}</strong><small>{{ project_item.category.name }} · ₹{{ project_item.estimated_budget_inr }}</small></div><b>{{ project_item.view_count }} opens · ♥ {{ project_item.favorite_count|default:0 }}</b></a>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+
+  <aside class="project-source-note">
+    <span aria-hidden="true">↗</span>
+    <p>These are original Physics Hub guides informed by Science Buddies' physics and engineering subject collections. Each guide links to its related source collection or project page; no source instructions or images are reproduced.</p>
+  </aside>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/project_library.js' %}"></script>{% endblock %}

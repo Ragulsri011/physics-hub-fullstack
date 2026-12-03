@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Circuit Lab{% endblock %}
+{% block content %}
+<section class="lab-page">
+  <div class="lab-heading"><div><div class="eyebrow">PHYSICS HUB · INTERACTIVE LAB</div><h1>Circuit Lab</h1><p>Browse 200+ electrical and electronic components, then place and wire them by pin. The LED demo models basic DC connectivity.</p></div><div class="lab-live"><i></i> LOCAL SIMULATOR</div></div>
+  <div class="lab-toolbar"><div class="toolbar-group"><button class="lab-btn primary" id="lab-run"><span>▶</span> Start simulation</button><button class="lab-btn" id="lab-stop" disabled>■ Stop</button><span class="sim-state" id="lab-state">Ready to run</span></div><div class="toolbar-group"><button class="lab-btn" id="lab-undo" title="Remove last connection">↶ Undo wire</button><button class="lab-btn" id="lab-reset">↻ Reset</button><button class="lab-btn" id="lab-save">↓ Save project</button></div></div>
+  <div class="lab-layout">
+    <aside class="lab-sidebar"><div class="side-title"><span>PARTS & CHIPS</span><small>CLICK TO ADD</small></div><div class="component-library-tools"><input id="component-search" type="search" placeholder="Search 200+ components" aria-label="Search components"><select id="component-category" aria-label="Filter component category"><option value="">All categories</option></select><small id="component-count">Loading components…</small></div><div id="component-list" class="component-list"></div><div class="side-hint"><b>Quick start</b><p>Add a part, then click its pin and another pin to connect them. Double-click a battery, resistor, or LM35 to change its value.</p></div><div class="wire-instruction" id="wire-status">Click a pin, then another pin to connect.</div><div class="side-title wire-title"><span>TOOLS</span></div><button class="tool-card active" id="wire-tool"><span>⌁</span><span><b>Wire</b><small>Connect two pins</small></span><kbd>W</kbd></button><button class="tool-card" id="delete-tool"><span>⌫</span><span><b>Delete</b><small>Remove a component</small></span><kbd>X</kbd></button></aside>
+    <section class="lab-main"><div class="workspace-top"><div><b>Untitled circuit</b><span> · autosaved in this browser</span></div><div class="zoom-tools"><button id="zoom-out">−</button><span id="zoom-level">100%</span><button id="zoom-in">+</button></div></div><div class="board-viewport" id="board-viewport"><div class="circuit-board" id="circuit-board"><div class="board-grid"></div><svg class="wire-layer" id="wire-layer" aria-label="Circuit wires"></svg><div class="board-center"><div class="board-mark">PH<span>·</span>LAB</div><div>Drag parts from the library</div><small>or try the LED starter circuit</small><button id="starter-circuit">Load LED starter circuit</button></div><div id="placed-parts"></div></div></div><div class="board-footer"><span>● <b id="part-count">0</b> components</span><span>·</span><span><b id="wire-count">0</b> connections</span><span class="board-tip">Click one pin, then another — or drag between pins.</span></div><div class="readouts"><article><div class="readout-icon blue">ϟ</div><div><small>SUPPLY VOLTAGE</small><b id="read-voltage">5.00 V</b></div></article><article><div class="readout-icon orange">↗</div><div><small>CIRCUIT CURRENT</small><b id="read-current">— mA</b></div></article><article><div class="readout-icon green">◉</div><div><small>LED STATUS</small><b id="read-led">Not connected</b></div></article><article><div class="readout-icon purple">⌁</div><div><small>SELECTED PART</small><b id="read-part">None</b></div></article></div></section>
+  </div>
+  <section class="chip-coach" aria-labelledby="chip-coach-title">
+    <div class="coach-header"><div><div class="eyebrow">LEARN BY BUILDING</div><h2 id="chip-coach-title">Circuit Coach</h2><p>Get a clear wiring walkthrough for a chip, then ask follow-up questions.</p></div><span class="coach-badge">GUIDED LESSONS + AI</span></div>
+    <div class="coach-controls"><label for="coach-chip">Choose a chip<select id="coach-chip"><option value="arduino">Arduino Uno</option><option value="esp32">ESP32 DevKit</option><option value="ne555">NE555 Timer</option><option value="74hc595">74HC595 Shift Register</option><option value="cd4017">CD4017 Decade Counter</option><option value="lm35">LM35 Temperature Sensor</option></select></label><button class="lab-btn primary" id="teach-connect">Teach me the connections</button><button class="lab-btn" id="teach-use">Teach me how to use it</button></div>
+    <div class="coach-lesson" id="chip-guide-output" aria-live="polite"><div class="coach-placeholder"><span>↗</span><b>Choose a chip to begin</b><p>The coach will show pin-by-pin wiring and what each connection does.</p></div></div>
+    <form class="coach-ask" id="chip-ask-form">{% csrf_token %}<label class="visually-hidden" for="chip-question">Ask the circuit coach</label><input id="chip-question" maxlength="1000" placeholder="Ask about a pin, resistor, or wiring step…"><button class="lab-btn primary" type="submit" id="chip-ask-button">Ask coach ↗</button></form><p class="coach-footnote">AI follow-up uses your Physics Hub AI Tutor configuration. The guided chip lessons work without an API key.</p>
+  </section>
+  <section class="code-panel"><div class="code-heading"><div><div class="eyebrow">FIRMWARE</div><h2>Arduino sketch</h2></div><div class="code-actions"><select id="board-type" aria-label="Board"><option>Arduino Uno</option><option>Arduino Nano</option><option>ESP32</option><option>Raspberry Pi Pico</option></select><button class="lab-btn" id="copy-code">Copy code</button></div></div><div class="code-editor"><div class="line-numbers">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13</div><pre><code><span class="code-comment">// Physics Hub · LED circuit</span>
+<span class="code-key">const int</span> ledPin = <span class="code-num">9</span>;
+
+<span class="code-key">void</span> <span class="code-fn">setup</span>() {
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(<span class="code-num">9600</span>);
+}
+
+<span class="code-key">void</span> <span class="code-fn">loop</span>() {
+  digitalWrite(ledPin, HIGH);  <span class="code-comment">// LED on</span>
+  delay(<span class="code-num">1000</span>);
+  digitalWrite(ledPin, LOW);   <span class="code-comment">// LED off</span>
+  delay(<span class="code-num">1000</span>);
+}</code></pre></div><div class="serial-head"><span>● SERIAL MONITOR</span><button id="clear-serial">Clear</button></div><div class="serial-output" id="serial-output">Physics Hub circuit simulator ready.<br><span>Click Start simulation to run the circuit.</span></div></section>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/electronics_catalog.js' %}?v=electronics-library-218"></script><script src="{% static 'js/circuit_lab.js' %}?v=electronics-library-218"></script><script src="{% static 'js/circuit_coach.js' %}?v=electronics-library-218"></script>{% endblock %}

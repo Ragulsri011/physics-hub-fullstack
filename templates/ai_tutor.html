@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}AI Physics Tutor{% endblock %}
+{% block content %}
+<section class="wrap tutor-page">
+  <p class="eyebrow">YOUR PERSONAL PHYSICS GUIDE</p>
+  <h1>Ask why. Understand how.</h1>
+  <p class="lead">Ask a physics question, build a lesson around the tutor’s explanation, and turn the idea into a narrated visual.</p>
+
+  <div class="tutor-grid">
+    <section class="panel tutor-chat" aria-labelledby="chat-title">
+      <div class="tutor-heading">
+        <div><p class="eyebrow">PHYSICS HUB AI</p><h2 id="chat-title">Ask the tutor</h2></div>
+        <div class="status-pill"><i></i> Ready to learn</div>
+      </div>
+      <div class="suggested-questions" aria-label="Try a question">
+        <button type="button" class="suggestion-chip">Why do planets stay in orbit?</button>
+        <button type="button" class="suggestion-chip">Explain Ohm’s law with an example</button>
+        <button type="button" class="suggestion-chip">How does a rainbow form?</button>
+      </div>
+      <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions">
+        <article class="chat-message assistant-message">
+          <span class="message-avatar" aria-hidden="true">Φ</span>
+          <div class="message-bubble"><strong>Physics Hub Tutor</strong><p>Hi! Ask me about forces, space, electricity, waves, or any physics idea you’re curious about.</p></div>
+        </article>
+      </div>
+      <form id="tutor-form" class="tutor-form">
+        {% csrf_token %}
+        <label class="visually-hidden" for="tutor-question">Your physics question</label>
+        <textarea id="tutor-question" name="question" rows="2" maxlength="4000" placeholder="Ask a physics question…" required></textarea>
+        <div class="composer-footer"><span>Use Shift + Enter for a new line</span><button class="btn small" id="ask-button" type="submit">Ask tutor <span aria-hidden="true">↗</span></button></div>
+      </form>
+      <div class="chat-actions">
+        <button type="button" id="new-chat" class="chat-action">New chat</button>
+        <button type="button" id="clear-chat" class="chat-action">Clear chat</button>
+        <button type="button" id="copy-answer" class="chat-action" disabled>Copy answer</button>
+        <button type="button" id="regenerate-answer" class="chat-action" disabled>Regenerate answer</button>
+      </div>
+      <p class="tutor-notice">AI explanations can make mistakes. Check important facts with your class notes or teacher.</p>
+    </section>
+
+    <section class="panel lesson-panel" aria-labelledby="lesson-studio-title">
+      <div class="tutor-heading">
+        <div><p class="eyebrow">FROM QUESTION TO VISUAL</p><h2 id="lesson-studio-title">AI Science Lesson Studio</h2></div>
+        <span class="lesson-tag">Manim scene engine</span>
+      </div>
+
+      <div id="lesson-empty" class="lesson-empty">
+        <div class="empty-orbit" aria-hidden="true"><span></span><i></i></div>
+        <h3>Your lesson starts with a question</h3>
+        <p>Ask the tutor first. Then shape the audience, lesson goal, narration, and video format here.</p>
+      </div>
+
+      <fieldset id="lesson-settings" class="lesson-settings" disabled>
+        <legend>Shape the explanation</legend>
+        <label class="setting-wide">What should the student understand?
+          <textarea id="lesson-objective" rows="2" maxlength="1200" placeholder="Optional: focus on why the force changes acceleration…"></textarea>
+        </label>
+        <div class="setting-grid">
+          <label>Subject
+            <select id="lesson-subject"><option>Physics</option><option>Astronomy</option><option>Electronics</option><option>General science</option></select>
+          </label>
+          <label>Who is learning?
+            <select id="lesson-audience"><option>Grades 6–8</option><option>Grades 9–10</option><option selected>Grades 11–12</option><option>Intro college</option></select>
+          </label>
+          <label>Target length
+            <select id="lesson-duration"><option value="2">2 minutes</option><option value="3" selected>3 minutes</option><option value="5">5 minutes</option><option value="8">8 minutes</option></select>
+          </label>
+          <label>Narration language
+            <select id="lesson-language"><option value="en">English</option><option value="hi">Hindi</option><option value="ta">Tamil</option><option value="te">Telugu</option><option value="bn">Bengali</option><option value="es">Spanish</option><option value="fr">French</option><option value="ar">Arabic</option></select>
+          </label>
+          <label>Voice
+            <select id="lesson-voice"><option value="coral">Coral · warm</option><option value="alloy">Alloy · balanced</option><option value="sage">Sage · clear</option><option value="nova">Nova · bright</option><option value="onyx">Onyx · deep</option><option value="shimmer">Shimmer · expressive</option><option value="echo">Echo · steady</option></select>
+          </label>
+          <label>Video format
+            <select id="lesson-ratio"><option value="16:9">16:9 · landscape</option><option value="9:16">9:16 · portrait</option><option value="1:1">1:1 · square</option></select>
+          </label>
+          <label>Resolution
+            <select id="lesson-resolution"><option value="720p">720p</option><option value="1080p">1080p</option></select>
+          </label>
+          <label>Animation quality
+            <select id="lesson-quality"><option value="draft">Draft · faster preview</option><option value="standard" selected>Standard · balanced</option><option value="high">High quality · slower render</option></select>
+          </label>
+        </div>
+        <p class="setting-note">Narration is AI-generated; voices are optimized for English, and pronunciation may vary by language. Higher resolution and quality take longer and use more rendering resources.</p>
+      </fieldset>
+
+      <div id="generation-panel" class="generation-panel" hidden>
+        <div class="generation-heading"><div><span class="generation-kicker">LESSON WORKSPACE</span><p id="job-status" role="status" aria-live="polite">Waiting for the lesson worker.</p></div><button type="button" class="chat-action" id="cancel-job">Cancel lesson</button></div>
+        <ol class="generation-stages" id="generation-stages" aria-label="Lesson generation stages">
+          <li data-stage="understanding">Understanding the topic</li>
+          <li data-stage="planning">Preparing the lesson</li>
+          <li data-stage="scene_generation">Creating animation scenes</li>
+          <li data-stage="code_validation">Validating scene data</li>
+          <li data-stage="rendering">Rendering animations</li>
+          <li data-stage="narration">Generating narration</li>
+          <li data-stage="audio_sync">Synchronizing audio and captions</li>
+          <li data-stage="composing">Composing the final video</li>
+        </ol>
+      </div>
+
+      <div id="lesson-player" class="lesson-player" hidden>
+        <h3 class="lesson-name" id="lesson-name">Animated physics lesson</h3>
+        <div class="lesson-screen" id="lesson-screen" aria-live="polite">
+          <div class="lesson-screen-top"><span>PHYSICS HUB • AI LESSON</span><span id="scene-counter">SCENE 1 / 4</span></div>
+          <div id="scene-visual" class="physics-visual" aria-hidden="true"></div>
+          <div class="lesson-copy"><p class="eyebrow" id="scene-kicker">SCENE 01</p><h3 id="scene-title"></h3><p id="scene-formula" class="scene-formula"></p><p id="scene-narration" class="scene-narration"></p></div>
+        </div>
+        <div class="scene-progress" id="scene-progress" aria-label="Lesson progress"></div>
+        <div class="lesson-controls">
+          <button type="button" class="control-button" id="previous-scene" aria-label="Previous scene">←</button>
+          <button type="button" class="btn small" id="play-lesson">▶ Play narration</button>
+          <button type="button" class="control-button" id="next-scene" aria-label="Next scene">→</button>
+        </div>
+        <p class="voice-note" id="voice-note">Scene preview and narration are ready.</p>
+        <video id="final-video" class="final-video" controls playsinline hidden>
+          <track id="caption-track" kind="subtitles" srclang="en" label="Captions" default>
+        </video>
+        <div id="video-actions" class="video-actions" hidden><a class="btn small" id="download-video" href="#" download>Download MP4</a><button type="button" class="chat-action" id="regenerate-lesson">Regenerate lesson</button></div>
+
+        <details id="lesson-outline" class="lesson-outline" hidden>
+          <summary>Lesson outline and follow-up questions</summary>
+          <div id="lesson-outline-content"></div>
+        </details>
+
+        <div class="scene-tutor" id="scene-tutor" hidden>
+          <label for="scene-question">Ask about this lesson or the selected scene</label>
+          <div><input id="scene-question" type="text" maxlength="1200" placeholder="Why did the object speed up in scene 2?"><button type="button" class="btn small" id="ask-scene-question">Ask</button></div>
+          <p id="scene-answer" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <button type="button" class="btn lesson-create" id="create-lesson" disabled>Generate visual lesson <span aria-hidden="true">✦</span></button>
+      <p class="lesson-status" id="lesson-status" role="status" aria-live="polite">Your latest tutor answer can become a visual lesson.</p>
+    </section>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+window.MathJax = {
+  tex: {inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]]},
+  options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+<script src="{% static 'js/ai_tutor.js' %}"></script>
+{% endblock %}

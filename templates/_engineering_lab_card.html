@@ -1,0 +1,25 @@
+<article class="engineering-lab-card">
+  <div class="engineering-lab-preview" aria-label="Isometric quadcopter preview" role="img">
+    <div class="engineering-lab-preview-grid"></div>
+    <svg viewBox="0 0 520 300" aria-hidden="true">
+      <defs>
+        <linearGradient id="labFrame" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#65d8c1"/><stop offset="1" stop-color="#277f83"/></linearGradient>
+        <linearGradient id="labBody" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#526778"/><stop offset="1" stop-color="#263847"/></linearGradient>
+        <radialGradient id="labRotor"><stop stop-color="#85ead3" stop-opacity=".18"/><stop offset="1" stop-color="#85ead3" stop-opacity=".01"/></radialGradient>
+      </defs>
+      <g fill="none" stroke="#50b9a6" stroke-opacity=".2" stroke-width="1"><path d="M30 222 260 90 490 222 260 287z"/><path d="M30 195 260 64 490 195 260 260z"/><path d="M30 168 260 37 490 168 260 233z"/><path d="m260 37 0 250M30 168l460 54M90 134l0 121m340-253v121"/></g>
+      <g stroke="#6ddbc2" stroke-width="13" stroke-linecap="round" opacity=".95"><path d="m244 155-91-56m123 56 91-56m-123 83-91 56m123-56 91 56"/></g>
+      <g fill="url(#labRotor)" stroke="#5ad6bd" stroke-opacity=".6"><ellipse cx="129" cy="80" rx="67" ry="20"/><ellipse cx="391" cy="80" rx="67" ry="20"/><ellipse cx="129" cy="220" rx="67" ry="20"/><ellipse cx="391" cy="220" rx="67" ry="20"/></g>
+      <g fill="#263a49" stroke="#a1b6bf" stroke-width="2"><circle cx="153" cy="99" r="18"/><circle cx="367" cy="99" r="18"/><circle cx="153" cy="201" r="18"/><circle cx="367" cy="201" r="18"/></g>
+      <g fill="#b8c8ce"><circle cx="153" cy="99" r="6"/><circle cx="367" cy="99" r="6"/><circle cx="153" cy="201" r="6"/><circle cx="367" cy="201" r="6"/></g>
+      <path d="m221 126 39-21 39 21v48l-39 22-39-22z" fill="url(#labBody)" stroke="url(#labFrame)" stroke-width="3"/><path d="m235 132 25-14 25 14v31l-25 14-25-14z" fill="#17262f" stroke="#728895"/><rect x="245" y="138" width="30" height="16" rx="3" fill="#5cd1b4" opacity=".8"/><path d="m246 169-20 14m48-14 20 14m-35-68V91" stroke="#f0a36e" stroke-width="3" fill="none"/>
+      <g fill="#9de8d3" font-family="monospace" font-size="10"><text x="25" y="278">4× ROTOR / 450 CLASS</text><text x="395" y="278">CAD VIEW · 01</text></g>
+    </svg><span class="engineering-lab-preview-tag">LIVE 3D STUDIO</span>
+  </div>
+  <div class="engineering-lab-copy"><div class="engineering-lab-kicker"><span>ADVANCED PROJECT</span><span>ROBOTICS & ENGINEERING</span></div>
+    <h2>Physics Engineering Lab – 3D Simulator</h2>
+    <p>Build and inspect a quadcopter in an interactive CAD workspace. Change motor speed, mass, and control inputs to explore thrust, torque, drag, acceleration, power, and energy.</p>
+    <div class="engineering-lab-tags"><span>Interactive 3D CAD</span><span>Live physics readouts</span><span>Experiment mode</span></div>
+    <a class="engineering-lab-cta" href="{% url 'physics_engineering_lab' %}">Explore Simulator <span aria-hidden="true">↗</span></a>
+  </div>
+</article>

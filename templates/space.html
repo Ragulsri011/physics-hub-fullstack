@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Space Physics{% endblock %}
+{% block content %}
+<section class="wrap space-page">
+  <h1>Space Physics</h1>
+  <p class="lead">Everything in space is held together and moved around by a few simple ideas.</p>
+
+  <section class="panel nasa-space" aria-labelledby="nasa-title">
+    <div class="nasa-header"><div><div class="eyebrow">LIVE NASA DATA</div><h2 id="nasa-title">Explore space with NASA</h2><p>Discover real NASA images, asteroid approaches, Earth observations, and space science.</p></div><div class="nasa-header-actions"><span class="nasa-mark">NASA · OPEN DATA</span><button class="btn small ghost" id="apod-refresh" type="button">Refresh APOD</button></div></div>
+    <div class="apod-card" id="nasa-apod" aria-live="polite"><div class="apod-loading">Loading NASA’s Astronomy Picture of the Day…</div></div>
+    <div class="space-live-grid">
+      <section class="space-data-card"><div class="space-data-heading"><div><div class="eyebrow">NEXT 7 DAYS</div><h3>Near-Earth asteroids</h3></div><button class="icon-refresh" id="asteroid-refresh" type="button" aria-label="Refresh asteroid data">↻</button></div><div id="nasa-asteroids" aria-live="polite"><p class="space-loading">Loading NASA/JPL asteroid data…</p></div><p class="space-source">Potentially hazardous is a scientific classification, not a prediction of impact.</p></section>
+      <section class="space-data-card"><div class="space-data-heading"><div><div class="eyebrow">EARTH OBSERVATION</div><h3>Our planet from space</h3></div><button class="icon-refresh" id="epic-refresh" type="button" aria-label="Refresh Earth image">↻</button></div><div id="nasa-epic" aria-live="polite"><p class="space-loading">Loading NASA EPIC…</p></div></section>
+    </div>
+    <form id="space-search-form" class="space-search-form">{% csrf_token %}<label class="visually-hidden" for="space-query">Ask the  space tutor</label><input id="space-query" name="question" maxlength="300" placeholder="Ask about black holes, Mars rovers, auroras…" required><button class="btn small" id="space-search-button" type="submit">Ask spacetutor <span aria-hidden="true">↗</span></button></form>
+    <div class="space-suggestions" aria-label="Example space topics"><button type="button" data-query="How do black holes form?">Black holes</button><button type="button" data-query="How does the aurora form?">Auroras</button><button type="button" data-query="What did Perseverance find on Mars?">Mars rover</button><button type="button" data-query="How are stars born in nebulae?">Star formation</button></div>
+    <p id="space-search-status" class="space-search-status" role="status" aria-live="polite"></p>
+    <article id="space-answer" class="space-answer" hidden></article>
+    <p class="nasa-disclaimer">Get a beginner-friendly, step-by-step explanation about Space.</p>
+  </section>
+
+  <section class="panel explorer-panel" aria-labelledby="explorer-title">
+    <div class="eyebrow">SPACE SCIENCE EXPLORER</div><h2 id="explorer-title">Choose a cosmic destination</h2>
+    <p class="note">Open a field note, then ask the space tutor to explain the physics.</p>
+    <div class="explorer-grid">
+      <details class="explorer-card"><summary>Solar system</summary><p>Eight planets, dwarf planets, moons, asteroids, and comets orbit our Sun.</p><button class="btn small ghost ask-topic" data-topic="the solar system">Ask the tutor</button></details>
+      <details class="explorer-card"><summary>Planets</summary><p>Rocky inner worlds and giant outer planets formed from the same ancient disk.</p><button class="btn small ghost ask-topic" data-topic="planet formation and planetary characteristics">Ask the tutor</button></details>
+      <details class="explorer-card"><summary>Black holes</summary><p>Regions where gravity creates an event horizon that light cannot cross outward.</p><button class="btn small ghost ask-topic" data-topic="black holes and event horizons">Ask the tutor</button></details>
+      <details class="explorer-card"><summary>Galaxies</summary><p>Huge systems of stars, gas, dust, and dark matter bound together by gravity.</p><button class="btn small ghost ask-topic" data-topic="galaxies and the Milky Way">Ask the tutor</button></details>
+      <details class="explorer-card"><summary>Stars & supernovas</summary><p>Stars fuse elements; some massive stars end in brilliant supernova explosions.</p><button class="btn small ghost ask-topic" data-topic="how stars live and end in supernovas">Ask the tutor</button></details>
+      <details class="explorer-card"><summary>Asteroids & comets</summary><p>Small worlds and icy bodies preserve clues about the early solar system.</p><button class="btn small ghost ask-topic" data-topic="asteroids and comets">Ask the tutor</button></details>
+      <details class="explorer-card"><summary>Space missions</summary><p>Spacecraft use instruments, precise orbits, and gravity assists to explore.</p><button class="btn small ghost ask-topic" data-topic="how spacecraft explore the solar system">Ask the tutor</button></details>
+      <details class="explorer-card"><summary>Earth observation</summary><p>NASA satellites measure clouds, oceans, land, ice, and our changing atmosphere.</p><button class="btn small ghost ask-topic" data-topic="Earth observation satellites and NASA EPIC">Ask the tutor</button></details>
+    </div>
+  </section>
+
+  <div class="panel">
+    <h2>1. Gravity</h2>
+    <p>Every object with mass pulls on every other object. Newton's law of gravitation says the pull is
+      <code>F = G m1 m2 / r<sup>2</sup></code>. Double the distance and the force becomes four times weaker.
+      Gravity is what holds you to the Earth, the Moon around the Earth and the Earth around the Sun.</p>
+    <p>Your <b>mass</b> stays the same everywhere, but your <b>weight</b> (the gravitational force on you) changes with the planet.</p>
+    <h3>Demo: your weight on other worlds</h3>
+    <div class="row">
+      <label>Your mass (kg) <input id="pw-mass" type="number" value="50" min="1"></label>
+      <label>Body
+        <select id="pw-body"></select>
+      </label>
+    </div>
+    <p class="result" id="pw-out"></p>
+    <div id="pw-table" class="table-wrap"></div>
+    <p class="note">Weight = mass x g, where g is the surface gravity of the body.</p>
+  </div>
+
+  <div class="panel">
+    <h2>2. Orbits and Kepler's third law</h2>
+    <p>A planet stays in orbit because it is always falling toward the Sun but moving sideways fast enough to keep missing it.
+      Kepler found that the orbital period T (in years) and the average distance a (in astronomical units, AU) are linked by
+      <code>T<sup>2</sup> = a<sup>3</sup></code>. Farther planets move more slowly and take longer to go round.</p>
+    <h3>Demo: inner solar system and Jupiter</h3>
+    <canvas id="orbit-canvas" width="420" height="420" aria-label="Orbit animation"></canvas>
+    <div class="row">
+      <label>Speed (years per second) <input id="orbit-speed" type="range" min="0.1" max="3" step="0.1" value="0.5"></label>
+      <span id="orbit-years" class="result"></span>
+    </div>
+    <div id="orbit-table" class="table-wrap"></div>
+    <p class="note">Distances are shown to scale with each other. Periods come from T = a<sup>1.5</sup>.</p>
+  </div>
+
+  <div class="panel">
+    <h2>3. Escape velocity</h2>
+    <p>Escape velocity is the minimum speed needed to leave a planet's gravity without further push:
+      <code>v = &radic;(2GM / r)</code>, where M is the mass and r is the radius of the body.
+      Bigger and denser bodies need a higher speed.</p>
+    <h3>Demo: escape velocity calculator</h3>
+    <div class="row">
+      <label>Body <select id="ev-body"></select></label>
+    </div>
+    <p class="result" id="ev-out"></p>
+  </div>
+
+  <div class="panel">
+    <h2>4. Light-years</h2>
+    <p>Space is so big that kilometres become awkward. Light travels about 300,000 km every second, so in one year it covers
+      roughly 9.46 trillion km. That distance is called a <b>light-year</b>. It is a unit of distance, not time.
+      Looking at a star 10 light-years away means seeing it as it was 10 years ago.</p>
+  </div>
+
+  <div class="panel">
+    <h2>5. Life of a star</h2>
+    <ol class="steps">
+      <li><b>Nebula:</b> a cloud of gas and dust collapses under its own gravity.</li>
+      <li><b>Main sequence:</b> the core is hot enough to fuse hydrogen into helium and the star shines steadily.</li>
+      <li><b>Red giant:</b> when the hydrogen in the core runs low, the star swells and cools.</li>
+      <li><b>End:</b> a star like the Sun sheds its outer layers and leaves a white dwarf. A much heavier star ends in a supernova and leaves a neutron star or a black hole.</li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <h2>6. Black holes</h2>
+    <p>A black hole is a region where gravity is so strong that the escape velocity is greater than the speed of light, so nothing,
+      not even light, can get out. The boundary is called the event horizon.</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/space_nasa.js' %}"></script>{% endblock %}

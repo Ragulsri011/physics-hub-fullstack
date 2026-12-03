@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Class Physics{% endblock %}
+{% block content %}
+<section class="wrap">
+  <h1>Class Physics</h1>
+  <p class="lead">The core ideas you meet in school, each with a demo.</p>
+
+  <div class="panel">
+    <h2>1. Motion</h2>
+    <p>Speed is distance divided by time. Acceleration is how fast velocity changes. For constant acceleration:</p>
+    <ul class="formulas">
+      <li><code>v = u + at</code></li>
+      <li><code>s = ut + &frac12;at<sup>2</sup></code></li>
+      <li><code>v<sup>2</sup> = u<sup>2</sup> + 2as</code></li>
+    </ul>
+    <p>Here u is the starting velocity, v the final velocity, a the acceleration, t the time and s the distance.</p>
+
+    <h3>Demo: projectile motion</h3>
+    <p>Launch a ball and see its path. Air resistance is ignored.</p>
+    <div class="row">
+      <label>Speed (m/s) <input id="pj-v" type="number" value="20" min="1" max="100"></label>
+      <label>Angle (degrees) <input id="pj-a" type="number" value="45" min="1" max="89"></label>
+      <label>Where
+        <select id="pj-g">
+          <option value="9.81">Earth (9.81)</option>
+          <option value="1.62">Moon (1.62)</option>
+          <option value="3.71">Mars (3.71)</option>
+        </select>
+      </label>
+      <button class="btn small" id="pj-go">Launch</button>
+    </div>
+    <canvas id="pj-canvas" width="640" height="260" aria-label="Projectile path"></canvas>
+    <p class="result" id="pj-out"></p>
+  </div>
+
+  <div class="panel">
+    <h2>2. Newton's laws of motion</h2>
+    <ol class="steps">
+      <li><b>First law:</b> an object stays at rest or keeps moving in a straight line at constant speed unless a net force acts on it.</li>
+      <li><b>Second law:</b> the net force equals mass times acceleration, <code>F = ma</code>.</li>
+      <li><b>Third law:</b> when one object pushes on another, the second pushes back with an equal and opposite force.</li>
+    </ol>
+    <h3>Demo: F = m x a</h3>
+    <p class="note">Fill in any two boxes and leave the third empty.</p>
+    <form class="solver row" data-rel="mul" data-names="Force,Mass,Acceleration" data-units="N,kg,m/s&sup2;">
+      <label>Force (N) <input type="number" step="any" data-role="a"></label>
+      <label>Mass (kg) <input type="number" step="any" data-role="b"></label>
+      <label>Acceleration (m/s&sup2;) <input type="number" step="any" data-role="c"></label>
+      <button class="btn small" type="submit">Solve</button>
+    </form>
+    <p class="result solver-out"></p>
+  </div>
+
+  <div class="panel">
+    <h2>3. Work, energy and power</h2>
+    <ul class="formulas">
+      <li>Work: <code>W = F x d</code> (joules)</li>
+      <li>Kinetic energy: <code>KE = &frac12;mv<sup>2</sup></code></li>
+      <li>Potential energy: <code>PE = mgh</code></li>
+      <li>Power: <code>P = W / t</code> (watts)</li>
+    </ul>
+    <p>Energy cannot be created or destroyed, only changed from one form to another.</p>
+    <h3>Demo: Work = Force x distance</h3>
+    <form class="solver row" data-rel="mul" data-names="Work,Force,Distance" data-units="J,N,m">
+      <label>Work (J) <input type="number" step="any" data-role="a"></label>
+      <label>Force (N) <input type="number" step="any" data-role="b"></label>
+      <label>Distance (m) <input type="number" step="any" data-role="c"></label>
+      <button class="btn small" type="submit">Solve</button>
+    </form>
+    <p class="result solver-out"></p>
+  </div>
+
+  <div class="panel">
+    <h2>4. Electricity: Ohm's law</h2>
+    <p>For a conductor at constant temperature, the current is proportional to the voltage:
+      <code>V = I x R</code>. Electric power is <code>P = V x I</code>.</p>
+    <h3>Demo: Ohm's law</h3>
+    <p class="note">Fill in any two boxes and leave the third empty.</p>
+    <form class="solver row" data-rel="mul" data-names="Voltage,Current,Resistance" data-units="V,A,&Omega;" data-power="1">
+      <label>Voltage (V) <input type="number" step="any" data-role="a"></label>
+      <label>Current (A) <input type="number" step="any" data-role="b"></label>
+      <label>Resistance (&Omega;) <input type="number" step="any" data-role="c"></label>
+      <button class="btn small" type="submit">Solve</button>
+    </form>
+    <p class="result solver-out"></p>
+  </div>
+
+  <div class="panel">
+    <h2>5. Waves and light</h2>
+    <p>A wave carries energy without carrying matter. Wave speed is <code>v = f x &lambda;</code>
+      (frequency times wavelength). Light is an electromagnetic wave that travels at about 3 x 10<sup>8</sup> m/s in vacuum.
+      It reflects off mirrors (angle of incidence equals angle of reflection) and bends when it enters a different material (refraction).</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}{% endblock %}

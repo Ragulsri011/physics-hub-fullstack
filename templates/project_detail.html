@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block content %}
+<section class="wrap project-detail-page"
+  data-slug="{{ project.slug }}"
+  data-current-tab="{{ progress.current_tab|default:'overview' }}"
+  data-progress-url="{% url 'project_update_progress' project.slug %}"
+  data-favorite-url="{% url 'project_favorite' project.slug %}"
+  data-results-url="{% url 'project_results' project.slug %}"
+  data-assistant-url="{% url 'project_assistant' project.slug %}">
+  <form hidden id="project-csrf">{% csrf_token %}</form>
+  {{ completed_tabs|json_script:"project-completed-tabs" }}
+  <nav class="project-breadcrumb"><a href="{% url 'project' %}">Project Library</a><span>／</span><span>{{ project.category.name }}</span></nav>
+  <header class="project-detail-hero">
+    <div>
+      <p class="eyebrow">{{ project.project_id }} · {{ project.category.name }}</p>
+      <h1>{{ project.title }}</h1>
+      <p class="lead">{{ project.short_description }}</p>
+      <div class="project-detail-tags">
+        <span>{{ project.difficulty }}</span><span>{{ project.student_level }}</span>
+        <span>About {{ project.estimated_hours }} hours</span><span>Budget about ₹{{ project.estimated_budget_inr }}</span>
+        <span>{{ project.project_method }}</span>
+      </div>
+    </div>
+    <div class="project-detail-visual" aria-hidden="true"><span>{{ project.category.icon }}</span><i></i><b></b></div>
+  </header>
+
+  <div class="project-progress-panel">
+    <div><strong>Your build progress</strong><span id="project-progress-label">{{ progress_percent }}% complete · saved in this browser</span></div>
+    <div class="project-progress-track" role="progressbar" aria-label="Project completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress_percent }}"><span id="project-progress-bar" style="width:{{ progress_percent }}%"></span></div>
+    <div class="project-progress-state">{% if progress %}{{ progress.status|title }}{% else %}Not started{% endif %}</div>
+  </div>
+
+  <div class="project-workspace-grid">
+    <main class="project-workspace-main">
+      <nav class="project-tabs" role="tablist" aria-label="Project workspace sections">
+        <button class="project-tab is-active" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" data-project-tab="overview">Overview</button>
+        <button class="project-tab" id="tab-materials" role="tab" aria-selected="false" aria-controls="panel-materials" data-project-tab="materials">Materials</button>
+        <button class="project-tab" id="tab-construction" role="tab" aria-selected="false" aria-controls="panel-construction" data-project-tab="construction">Construction guide</button>
+        <button class="project-tab" id="tab-physics" role="tab" aria-selected="false" aria-controls="panel-physics" data-project-tab="physics">Physics explanation</button>
+        <button class="project-tab" id="tab-experiment" role="tab" aria-selected="false" aria-controls="panel-experiment" data-project-tab="experiment">Experiment</button>
+        <button class="project-tab" id="tab-results" role="tab" aria-selected="false" aria-controls="panel-results" data-project-tab="results">Results</button>
+        <button class="project-tab" id="tab-applications" role="tab" aria-selected="false" aria-controls="panel-applications" data-project-tab="applications">Applications</button>
+      </nav>
+
+      <section class="project-tab-panel panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" data-tab-panel="overview">
+        <p class="eyebrow">THE MISSION</p><h2>What you’ll investigate</h2>
+        <p>{{ project.description }}</p>
+        <div class="project-question-card"><span>RESEARCH QUESTION</span><strong>{{ project.research_question }}</strong></div>
+        <h3>Make a prediction</h3>
+        <p>Before you start, predict how {{ project.independent_variable }} will change {{ project.dependent_variable }}. Write down why, then compare your idea with the measurements.</p>
+        <div class="project-detail-actions">
+          <button class="btn small {% if is_favorite %}is-saved{% else %}ghost{% endif %}" id="project-detail-favorite" type="button" aria-pressed="{% if is_favorite %}true{% else %}false{% endif %}">{% if is_favorite %}♥ Saved{% else %}♡ Save project{% endif %}</button>
+          <a class="btn small ghost" href="{% url 'project' %}">← All projects</a>
+          <a class="project-source-link" href="{{ project.reference_url }}" target="_blank" rel="noopener noreferrer">Source: {{ project.reference_title }} ↗</a>
+        </div>
+      </section>
+
+      <section class="project-tab-panel panel" id="panel-materials" role="tabpanel" aria-labelledby="tab-materials" data-tab-panel="materials" hidden>
+        <p class="eyebrow">KIT CHECK</p><h2>Materials</h2>
+        <p class="note">Budget is an estimate in Indian rupees. Reuse safe household materials where possible.</p>
+        <ul class="project-material-list">{% for item in project.materials %}<li><span aria-hidden="true">□</span>{{ item }}</li>{% endfor %}</ul>
+        <div class="project-safety-inline"><strong>Safety first</strong><ul>{% for item in project.safety_precautions %}<li>{{ item }}</li>{% endfor %}</ul></div>
+      </section>
+
+      <section class="project-tab-panel panel" id="panel-construction" role="tabpanel" aria-labelledby="tab-construction" data-tab-panel="construction" hidden>
+        <p class="eyebrow">BUILD IT</p><h2>Construction guide</h2><p>Check off each stage as you prepare the setup. Your progress saves automatically on this device.</p>
+        <ol class="project-guide-steps">{% for step in construction_items %}
+          <li><label><input class="project-step-check" type="checkbox" data-step-id="{{ step.id }}" {% if step.checked %}checked{% endif %}><span><b>STEP {{ forloop.counter|stringformat:"02d" }}</b>{{ step.text }}</span></label></li>
+        {% endfor %}</ol>
+        <div class="project-safety-inline"><strong>Pause and check</strong><ul>{% for item in project.safety_precautions %}<li>{{ item }}</li>{% endfor %}</ul></div>
+      </section>
+
+      <section class="project-tab-panel panel" id="panel-physics" role="tabpanel" aria-labelledby="tab-physics" data-tab-panel="physics" hidden>
+        <p class="eyebrow">THE SCIENCE</p><h2>Physics explanation</h2>
+        <p>This project is built around <strong>{{ project.independent_variable }}</strong> and measures <strong>{{ project.dependent_variable }}</strong>.</p>
+        <h3>Principles in play</h3><ul>{% for item in project.principles %}<li>{{ item }}</li>{% endfor %}</ul>
+        <h3>Useful relationship</h3><ul class="project-formula-list">{% for formula in project.formulas %}<li><code>{{ formula }}</code></li>{% endfor %}</ul>
+        <h3>Keep the test fair</h3><ul>{% for item in project.controlled_variables %}<li>{{ item }}</li>{% endfor %}</ul>
+        <p class="note">Use consistent units and show your working. A formula predicts a model; measurements can differ because real systems are imperfect.</p>
+      </section>
+
+      <section class="project-tab-panel panel" id="panel-experiment" role="tabpanel" aria-labelledby="tab-experiment" data-tab-panel="experiment" hidden>
+        <p class="eyebrow">TEST THE IDEA</p><h2>Experiment procedure</h2>
+        <p><strong>Research question:</strong> {{ project.research_question }}</p>
+        <ol class="project-guide-steps">{% for step in experiment_items %}
+          <li><label><input class="project-step-check" type="checkbox" data-step-id="{{ step.id }}" {% if step.checked %}checked{% endif %}><span><b>TRIAL STEP {{ forloop.counter|stringformat:"02d" }}</b>{{ step.text }}</span></label></li>
+        {% endfor %}</ol>
+        <div class="project-observation-box"><strong>What you may see</strong><ul>{% for item in project.expected_observations %}<li>{{ item }}</li>{% endfor %}</ul></div>
+      </section>
+
+      <section class="project-tab-panel panel" id="panel-results" role="tabpanel" aria-labelledby="tab-results" data-tab-panel="results" hidden>
+        <p class="eyebrow">YOUR EVIDENCE</p><h2>Results and observations</h2>
+        <p>Record a few trials and what you noticed. Results save privately to this browser session and stay available when you return on this device.</p>
+        <div class="project-results-controls">
+          <label>Run name<input id="result-title" maxlength="100" value="My first experiment"></label>
+          <label>Notes<textarea id="result-notes" maxlength="3000" rows="3" placeholder="What surprised you? What would you repeat?"></textarea></label>
+        </div>
+        <div class="table-wrap"><table class="project-results-table" id="project-results-table">
+          <thead><tr><th>Trial</th><th>{{ project.independent_variable }}</th><th>{{ project.dependent_variable }}</th><th>Observation</th><th></th></tr></thead>
+          <tbody id="project-results-body"></tbody>
+        </table></div>
+        <div class="row"><button class="btn small ghost" id="result-add-row" type="button">＋ Add trial</button><button class="btn small" id="result-save" type="button">Save results</button><span class="note" id="result-status" aria-live="polite"></span></div>
+        <div class="project-saved-results"><h3>Saved experiment runs</h3><div id="saved-results-list"><p class="note">Your saved results will appear here.</p></div></div>
+      </section>
+
+      <section class="project-tab-panel panel" id="panel-applications" role="tabpanel" aria-labelledby="tab-applications" data-tab-panel="applications" hidden>
+        <p class="eyebrow">BEYOND THE LAB</p><h2>Real-world applications</h2>
+        <ul class="project-application-list">{% for item in project.applications %}<li><span aria-hidden="true">↗</span>{{ item }}</li>{% endfor %}</ul>
+        <h3>Ways to improve your investigation</h3>
+        <ul>{% for item in project.improvements %}<li>{{ item }}</li>{% endfor %}</ul>
+        <div class="project-source-note"><span aria-hidden="true">↗</span><p>Original Physics Hub guide. Research source: <a href="{{ project.reference_url }}" target="_blank" rel="noopener noreferrer">{{ project.reference_title }}</a>.</p></div>
+      </section>
+    </main>
+
+    <aside class="project-assistant-panel panel" aria-labelledby="project-assistant-heading">
+      <p class="eyebrow">PROJECT COPILOT</p><h2 id="project-assistant-heading">Ask about this build</h2>
+      {% if assistant_enabled %}
+        <p class="note">The assistant has this project's materials, steps, safety notes, and physics context.</p>
+      {% else %}
+        <p class="note">Add GEMINI_API_KEY to the local .env file beside manage.py, or to the server environment, then restart Django to activate project guidance.</p>
+      {% endif %}
+      <div class="project-assistant-examples">
+        <button type="button" data-assistant-suggestion="Can you explain the main physics idea in simple words?">Explain the physics</button>
+        <button type="button" data-assistant-suggestion="What safe substitute can I use for one of these materials?">Find a substitute</button>
+        <button type="button" data-assistant-suggestion="My measurements do not match the expected pattern. What should I check?">Troubleshoot a result</button>
+      </div>
+      <div class="project-chat-log" id="project-chat-log" aria-live="polite"><p class="project-chat-welcome">Ask a question about {{ project.title }}.</p></div>
+      <form class="project-chat-form" id="project-chat-form">
+        <label class="visually-hidden" for="project-chat-question">Ask the project assistant</label>
+        <textarea id="project-chat-question" rows="3" maxlength="1800" placeholder="Ask about a step, formula, or result…" {% if not assistant_enabled %}disabled{% endif %}></textarea>
+        <button class="btn small" id="project-chat-send" type="submit" {% if not assistant_enabled %}disabled{% endif %}>Ask assistant ↗</button>
+      </form>
+      <p class="project-session-note">Your saved project progress and results are private to this browser session.</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/project_detail.js' %}"></script>{% endblock %}

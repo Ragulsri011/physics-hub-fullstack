@@ -1,0 +1,37 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Physics Hub{% endblock %} | Physics Hub</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=electronics-library-218">
+  {% block styles %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}">Physics<span>Hub</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+    <nav class="site-nav">
+      <a href="{% url 'home' %}" class="{% if active == 'home' %}on{% endif %}">Home</a>
+      <a href="{% url 'ai_tutor' %}" class="{% if active == 'ai_tutor' %}on{% endif %}">AI Tutor</a>
+      <a href="{% url 'electronics' %}" class="{% if active == 'electronics' %}on{% endif %}">Electronics</a>
+      <a href="{% url 'project' %}" class="{% if active == 'project' %}on{% endif %}">Projects</a>
+      <a href="{% url 'quiz' %}" class="{% if active == 'quiz' %}on{% endif %}">Quiz</a>
+      <a href="{% url 'space' %}" class="{% if active == 'space' %}on{% endif %}">Space</a>
+      <a href="{% url 'physics_calculator' %}" class="{% if active == 'physics_calculator' %}on{% endif %}">Calculator</a>
+      <a href="{% url 'class_physics' %}" class="{% if active == 'class' %}on{% endif %}">Class Physics</a>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    Physics Hub, a class project. Built with Python, Django, HTML, CSS and JavaScript.
+  </footer>
+
+  <script src="{% static 'js/main.js' %}?v=10-question-random-quiz"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

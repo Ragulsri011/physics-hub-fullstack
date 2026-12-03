@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Explore physics, from the classroom to the cosmos</h1>
+  <p>Learn space physics, class-level physics and electronic components with simple explanations and demos you can play with.</p>
+  <a class="btn" href="{% url 'space' %}">Start with space</a>
+</section>
+
+<section class="wrap">
+  <div class="cards">
+    <a class="card" href="{% url 'ai_tutor' %}">
+      <h3>AI Physics Tutor</h3>
+      <p>Ask questions, get a step-by-step explanation, and turn it into an animated lesson.</p>
+    </a>
+    <a class="card" href="{% url 'electronics' %}"><h3>Electronic Components</h3><p>Resistors, capacitors, diodes, LEDs and transistors, plus calculators.</p></a>
+    <a class="card" href="{% url 'project' %}"><h3>Projects</h3><p>Browse physics project ideas, plans and experiment results.</p></a>
+    <a class="card" href="{% url 'quiz' %}"><h3>Quiz</h3><p>Test yourself with questions across all topics.</p></a>
+    <a class="card" href="{% url 'space' %}"><h3>Space Physics</h3><p>Gravity, orbits, escape velocity and your weight on other worlds.</p></a>
+    <a class="card" href="{% url 'physics_calculator' %}"><h3>Physics Calculator</h3><p>Calculate formulas, explore graphs, convert units, and practice.</p></a>
+    <a class="card" href="{% url 'class_physics' %}"><h3>Class Physics</h3><p>Explore motion, forces, Ohm's law and a projectile simulator.</p></a>
+  </div>
+  <section class="settings-panel" id="settings">
+    <button class="service-status-toggle" type="button" aria-expanded="false" aria-controls="api-health" onclick="var panel=document.getElementById('api-health');var open=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',String(!open));panel.hidden=open;">
+      <span aria-hidden="true">⚙</span> Service status <span aria-hidden="true">⌄</span>
+    </button>
+    <div class="api-health-panel" id="api-health" aria-live="polite" hidden>
+      <div class="api-health-heading">
+        <h2 class="visually-hidden">Service status</h2>
+        <p class="api-health-updated" id="api-health-updated">Checking configured services…</p>
+        <button class="btn small ghost" id="api-health-refresh" type="button">Refresh</button>
+      </div>
+      <div class="api-health-grid">
+        <article class="api-health-card" data-api-service="gemini"><div><h3>Gemini</h3><p data-api-message>Checking connection…</p></div><span class="api-health-status" data-api-status="checking">Checking</span></article>
+        <article class="api-health-card" data-api-service="nasa"><div><h3>NASA</h3><p data-api-message>Checking connection…</p></div><span class="api-health-status" data-api-status="checking">Checking</span></article>
+        <article class="api-health-card" data-api-service="firebase"><div><h3>Firebase</h3><p data-api-message>Checking configuration…</p></div><span class="api-health-status" data-api-status="checking">Checking</span></article>
+      </div>
+    </div>
+  </section>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/api_health.js' %}"></script>{% endblock %}
