@@ -9,6 +9,8 @@ services:
     envVars:
       - key: DJANGO_DEBUG
         value: "0"
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: PYTHON_VERSION
