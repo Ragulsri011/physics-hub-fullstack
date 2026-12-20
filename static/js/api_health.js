@@ -30,6 +30,10 @@
         headers: {"Accept": "application/json"},
         cache: "no-store"
       });
+      var contentType = response.headers.get("content-type") || "";
+      if (!contentType.toLowerCase().includes("application/json")) {
+        throw new Error("Service check returned a non-JSON response (HTTP " + response.status + "). Try Refresh; if it continues, the server needs a redeploy.");
+      }
       var payload = await response.json();
       if (!response.ok || !payload.services) {
         throw new Error("The health endpoint returned an invalid response.");

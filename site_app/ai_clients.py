@@ -3,13 +3,13 @@ from functools import lru_cache
 from django.conf import settings
 
 
-@lru_cache(maxsize=1)
-def gemini_client():
+@lru_cache(maxsize=2)
+def gemini_client(timeout_ms=45_000):
     if not settings.GEMINI_API_KEY:
         return None
     from google import genai
 
-    return genai.Client(api_key=settings.GEMINI_API_KEY, http_options={"timeout": 45_000, "api_version": "v1beta"})
+    return genai.Client(api_key=settings.GEMINI_API_KEY, http_options={"timeout": timeout_ms, "api_version": "v1beta"})
 
 
 def gemini_text(client, contents, *, system_instruction="", max_output_tokens=1000, response_schema=None):

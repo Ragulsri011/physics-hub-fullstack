@@ -92,7 +92,7 @@ def _gemini_health_check():
             "GEMINI_API_KEY is missing. Add it to .env and restart Django.",
         )
     try:
-        client = _gemini_client()
+        client = _gemini_client(timeout_ms=8_000)
         if client is None:
             return _health_status(
                 "disconnected", False, False,
@@ -115,6 +115,7 @@ def _nasa_health_check():
         data = _nasa_get_json(
             "https://api.nasa.gov/neo/rest/v1/neo/browse",
             {"page": 0, "size": 1, "api_key": settings.NASA_API_KEY},
+            timeout=6,
         )
         if not isinstance(data, dict) or "near_earth_objects" not in data:
             raise ValueError("NASA NeoWs response did not contain near_earth_objects")
@@ -820,11 +821,11 @@ def _request_payload(request):
         return None
 
 
-def _nasa_get_json(url, params=None):
+def _nasa_get_json(url, params=None, timeout=12):
     if params:
         url += "?" + urlencode(params)
     request = Request(url, headers={"User-Agent": "PhysicsHub/1.0 (NASA space learning)"})
-    with urlopen(request, timeout=12) as response:
+    with urlopen(request, timeout=timeout) as response:
         return json.loads(response.read(2_000_000).decode("utf-8"))
 
 
@@ -973,8 +974,8 @@ def nasa_space_question(request):
     return JsonResponse({"question": question, "answer": answer[:9000], "answer_source": "Gemini AI explanation"})
 
 
-def _gemini_client():
-    return gemini_client()
+def _gemini_client(timeout_ms=45_000):
+    return gemini_client(timeout_ms=timeout_ms)
 
 
 TUTOR_SYSTEM_INSTRUCTIONS = (
