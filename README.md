@@ -4,7 +4,10 @@ A multi-page Django website for space physics, class-level physics, electronic c
 
 ## Run it
 
+The Django backend lives in `backend/`. Run backend commands from that folder:
+
 ~~~
+cd backend
 python -m pip install -r requirements.txt
 python manage.py migrate
 python manage.py import_project_library
@@ -41,52 +44,56 @@ The previous Ohm's law graph project remains available at /project/class-project
 
 The Physics Hub Projects page includes **Physics Engineering Lab – 3D Simulator**, an advanced interactive quadcopter engineering project, plus the earlier BenchTwin project. The shared frontend uses React, TypeScript, Vite, Three.js, React Three Fiber, Drei, Tailwind CSS, and Zustand. It provides procedural component geometry, orbit and camera presets, component placement and transforms, millimetre measurements, undo/redo, project-specific browser saves, wire connections, an editable code sketch, and a visual test bench.
 
-Build the frontend after installing Node.js:
+Build the frontend from the repository root after installing Node.js:
 
 ~~~powershell
 npm --prefix benchtwin install
 npm --prefix benchtwin run build
+cd backend
 python manage.py import_project_library
 ~~~
 
-Vite writes the production app to `static/benchtwin/`; Django serves Physics Engineering Lab at `/project/physics-engineering-lab/` and BenchTwin at `/project/bench-twin/`. Rebuild the frontend after changing files in `benchtwin/src/`. The React workspace is shared by both project routes and selects a project-specific title and browser save slot. Its force, torque, drag, and power readouts use explicitly simplified educational estimates.
+Vite writes the production app to `backend/static/benchtwin/`; Django serves Physics Engineering Lab at `/project/physics-engineering-lab/` and BenchTwin at `/project/bench-twin/`. Rebuild the frontend after changing files in `benchtwin/src/`. The React workspace is shared by both project routes and selects a project-specific title and browser save slot. Its force, torque, drag, and power readouts use explicitly simplified educational estimates.
 
 ## NASA Space Explorer
 
-Set `NASA_API_KEY` in the `.env` file beside `manage.py` for your own NASA API quota. Without a key, NASA's shared `DEMO_KEY` is used and may be rate-limited. NASA responses are cached.
+Set `NASA_API_KEY` in `backend/.env` beside `manage.py` for your own NASA API quota. Without a key, NASA's shared `DEMO_KEY` is used and may be rate-limited. NASA responses are cached.
 
 ~~~
+Set-Location backend
 $env:NASA_API_KEY = "your-NASA-key"
 python manage.py runserver
 ~~~
 
-The home page's **Service status** panel calls `GET /api/health` for live checks. Gemini is checked with a small text request, NASA is checked through NeoWs, and Firebase is reported as not configured because this app uses local SQLite and has no Firebase integration.
+The home page's **Service status** panel calls `GET /api/health` for live Gemini and NASA checks. The app stores data in local SQLite.
 
 ## AI physics tutor
 
-The AI Tutor page, Project Copilot, lesson planner, and lesson narration use Google Gemini through the official Google Gen AI Python SDK. Create a local `.env` file beside `manage.py` (recommended):
+The AI Tutor page, Project Copilot, lesson planner, and lesson narration use Google Gemini through the official Google Gen AI Python SDK. Create `backend/.env` beside `manage.py` (recommended):
 
 ~~~powershell
-Copy-Item .env.example .env
-notepad .env
+Copy-Item backend/.env.example backend/.env
+notepad backend/.env
 ~~~
 
-Set `GEMINI_API_KEY` in `.env`, save it, then start Django from this project directory. Django loads the file beside `manage.py`; a key set in a different PowerShell session is not inherited by the server. `.env` is ignored by Git and the key is never sent to browser JavaScript.
+Set `GEMINI_API_KEY` in `backend/.env`, save it, then start Django from the `backend` directory. Django loads the file beside `manage.py`; a key set in a different PowerShell session is not inherited by the server. `.env` is ignored by Git and the key is never sent to browser JavaScript.
 
 A `GEMINI_API_KEY` already set in the server terminal takes precedence over `.env`. If that terminal has an older key, update it or clear it before restarting so the project file can supply the key.
 
 You can also set the key in the same PowerShell terminal before starting Django:
 
 ~~~
+Set-Location backend
 $env:GEMINI_API_KEY = "your-api-key"
 python manage.py runserver
 ~~~
 
-The default text model is `gemini-2.5-flash`, which is currently listed on the Gemini API free tier. Set `GEMINI_MODEL` in `.env` to select another available model. The default narration model is `gemini-3.8-flash-tts`. Free-tier rate limits apply. Never paste an API key into chat or commit it to source control.
+The default text model is `gemini-3.5-flash-lite`. Set `GEMINI_MODEL` in `.env` to select another model available to your API project. The default narration model is `gemini-3.8-flash-tts`. Free-tier rate limits apply. Never paste an API key into chat or commit it to source control.
 
-In PowerShell, start from the inner `physics_hub` project directory (the one containing `manage.py`):
+In PowerShell, start from the `backend` directory (the one containing `manage.py`):
 
 ~~~powershell
+Set-Location backend
 Copy-Item .env.example .env
 notepad .env
 python -m pip install -r requirements.txt
@@ -142,25 +149,25 @@ python manage.py test site_app
 
 ## Make it your own
 
-- Project records are in data/project_library.json. Update project content in site_app/models.py through Django Admin or edit the JSON and rerun the import command.
-- New category and project starter data can be edited in scripts/generate_project_catalog.py and regenerated into the JSON catalog.
-- Your Ohm's law project details live in site_app/project_data.py.
-- Quiz questions live in site_app/quiz_data.py.
+- Project records are in backend/data/project_library.json. Update project content in backend/site_app/models.py through Django Admin or edit the JSON and rerun the import command.
+- New category and project starter data can be edited in backend/scripts/generate_project_catalog.py and regenerated into the JSON catalog.
+- Your Ohm's law project details live in backend/site_app/project_data.py.
+- Quiz questions live in backend/site_app/quiz_data.py.
 - Physics Case Study activity is stored in the CaseStudyActivity table and scoped to the browser's Django session. Run python manage.py migrate to install its migration. The case-study quiz is graded by the Django backend; its understanding, accuracy, and progress indicators do not use generated sample scores.
-- Colours and layout variables are at the top of static/css/style.css.
-- For a new page, add a template, view, and route in site_app/urls.py.
+- Colours and layout variables are at the top of backend/static/css/style.css.
+- For a new page, add a template, view, and route in backend/site_app/urls.py.
 
 ## Folder map
 
 ~~~
-manage.py
-data/               JSON project library
-physicshub/         Django settings and root URL configuration
-site_app/           Models, views, admin, quiz/project data, import command
-scripts/            Repeatable project catalog generator
-templates/          Shared base layout and page templates
-static/css/         Site styles
-static/js/          Interactive demos, tutor, and project library/workspace
+backend/             Django app, templates, static assets, data, scripts, and Python dependencies
+  manage.py          Django command entry point
+  physicshub/        Django settings and root URL configuration
+  site_app/          Models, views, admin, and project features
+  templates/         Shared base layout and page templates
+  static/            Site styles, scripts, and built BenchTwin app
+benchtwin/           React and Vite source for the engineering simulators
+docs/                Project notes
 ~~~
 
 The project library uses SQLite. Run migrations and the import command after a clean checkout.

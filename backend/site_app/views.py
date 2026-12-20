@@ -92,7 +92,7 @@ def _gemini_health_check():
             "GEMINI_API_KEY is missing. Add it to .env and restart Django.",
         )
     try:
-        client = _gemini_client(timeout_ms=8_000)
+        client = _gemini_client(timeout_ms=10_000)
         if client is None:
             return _health_status(
                 "disconnected", False, False,
@@ -142,29 +142,11 @@ def _nasa_health_check():
         return _health_status("disconnected", has_personal_key, False, message)
 
 
-def _firebase_health_check():
-    configured = any((
-        settings.FIREBASE_API_KEY,
-        settings.FIREBASE_PROJECT_ID,
-        settings.FIREBASE_DATABASE_URL,
-    ))
-    if not configured:
-        return _health_status(
-            "not_configured", False, False,
-            "Firebase is not configured. This app currently stores data in local SQLite.",
-        )
-    return _health_status(
-        "disconnected", True, False,
-        "Firebase settings are present, but Firebase is not integrated in this app; data uses local SQLite.",
-    )
-
-
 @require_GET
 def api_health(request):
     services = {
         "gemini": _gemini_health_check(),
         "nasa": _nasa_health_check(),
-        "firebase": _firebase_health_check(),
     }
     configured_services = [service for service in services.values() if service["status"] != "not_configured"]
     healthy = all(service["connected"] for service in configured_services)

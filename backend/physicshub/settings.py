@@ -95,11 +95,8 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = False
 # Keep the API key outside source control. Set GEMINI_API_KEY in .env or the
 # server environment before starting Django.
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
 NASA_API_KEY = os.environ.get("NASA_API_KEY", "DEMO_KEY").strip() or "DEMO_KEY"
-FIREBASE_API_KEY = os.environ.get("FIREBASE_API_KEY", "").strip()
-FIREBASE_PROJECT_ID = os.environ.get("FIREBASE_PROJECT_ID", "").strip()
-FIREBASE_DATABASE_URL = os.environ.get("FIREBASE_DATABASE_URL", "").strip()
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

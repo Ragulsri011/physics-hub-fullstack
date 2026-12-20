@@ -33,6 +33,8 @@ def gemini_error_message(error):
     error_type = type(error).__name__.lower()
     status = getattr(error, "status_code", None) or getattr(error, "code", None)
     detail = str(error).lower()
+    if "importerror" in error_type or "modulenotfound" in error_type:
+        return "The Google Gen AI SDK is missing. Install requirements.txt and restart Django."
     if "auth" in error_type or status == 401 or "invalid api key" in detail or "api key not valid" in detail:
         return "Gemini rejected the API key. Check GEMINI_API_KEY in .env and restart Django."
     if "permission" in error_type or status == 403:
@@ -45,8 +47,6 @@ def gemini_error_message(error):
         return "Gemini rejected the lesson request. Check the request schema and model compatibility."
     if "timeout" in error_type or "connect" in error_type or "connection" in error_type or "transport" in error_type:
         return "Physics Hub could not reach Gemini. Check the server connection and try again."
-    if "importerror" in error_type or "modulenotfound" in error_type:
-        return "The Google Gen AI SDK is missing. Install requirements.txt and restart Django."
     return "Gemini is temporarily unavailable. Please try again shortly."
 
 

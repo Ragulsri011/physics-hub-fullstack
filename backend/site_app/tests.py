@@ -173,23 +173,22 @@ class TopicQuizGenerationTests(TestCase):
 class ApiHealthTests(TestCase):
     @override_settings(
         GEMINI_API_KEY="", NASA_API_KEY="test-nasa-key",
-        FIREBASE_API_KEY="", FIREBASE_PROJECT_ID="", FIREBASE_DATABASE_URL="",
     )
     @patch("site_app.views._nasa_get_json", return_value={"near_earth_objects": []})
-    def test_health_reports_missing_gemini_and_live_nasa_with_unconfigured_firebase(self, nasa_get):
+    def test_health_reports_missing_gemini_and_live_nasa(self, nasa_get):
         response = self.client.get("/api/health")
         self.assertEqual(response.status_code, 200)
         payload = response.json()
         self.assertEqual(payload["services"]["gemini"]["status"], "disconnected")
         self.assertIn("GEMINI_API_KEY is missing", payload["services"]["gemini"]["message"])
         self.assertEqual(payload["services"]["nasa"]["status"], "connected")
-        self.assertEqual(payload["services"]["firebase"]["status"], "not_configured")
+        self.assertEqual(set(payload["services"]), {"gemini", "nasa"})
         self.assertEqual(nasa_get.call_args.args[0], "https://api.nasa.gov/neo/rest/v1/neo/browse")
         self.assertNotIn("test-nasa-key", response.content.decode("utf-8"))
 
     @override_settings(
-        GEMINI_API_KEY="private-gemini-key", GEMINI_MODEL="gemini-2.5-flash",
-        NASA_API_KEY="private-nasa-key", FIREBASE_API_KEY="", FIREBASE_PROJECT_ID="", FIREBASE_DATABASE_URL="",
+        GEMINI_API_KEY="private-gemini-key", GEMINI_MODEL="gemini-3.5-flash-lite",
+        NASA_API_KEY="private-nasa-key",
     )
     @patch("site_app.views._nasa_get_json", return_value={"near_earth_objects": []})
     @patch("site_app.views._gemini_client", return_value=MagicMock())
@@ -209,7 +208,6 @@ class ApiHealthTests(TestCase):
 
     @override_settings(
         GEMINI_API_KEY="", NASA_API_KEY="test-nasa-key",
-        FIREBASE_API_KEY="", FIREBASE_PROJECT_ID="", FIREBASE_DATABASE_URL="",
     )
     @patch("site_app.views._nasa_get_json", side_effect=HTTPError("https://api.nasa.gov", 429, "Too Many Requests", None, None))
     def test_health_describes_nasa_rate_limits(self, nasa_get):
